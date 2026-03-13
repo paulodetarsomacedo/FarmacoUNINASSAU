@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNINASSAU | Farmacocinética e Vias de Administração</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="uninassau-logo.jpg" alt="Logo UNINASSAU" />
+          </div>
+          <div>
+            <span class="badge">UNINASSAU • Odontologia • Farmacologia</span>
+            <div class="institution-line">Atividade acadêmica institucional • Farmacocinética e vias de administração</div>
+            <h1>Atividade de Farmacocinética e Vias de Administração</h1>
+          </div>
+        </div>
+        <p>
+          App acadêmico para preenchimento de <strong>4 fármacos</strong> com foco em uso odontológico.
+          Ao final, o aluno gera automaticamente um <strong>relatório em PDF</strong> com capa institucional,
+          identificação, conteúdo farmacológico e espaço para avaliação docente.
+        </p>
+        <div class="hero-chips">
+          <span>Princípio ativo</span>
+          <span>Posologia</span>
+          <span>Farmacocinética</span>
+          <span>Mecanismo de ação</span>
+          <span>PDF final</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-stat highlight">
+          <span class="hero-number" id="contadorCards">0/4</span>
+          <span class="hero-label">fármacos preenchidos</span>
+          <div class="progress-bar"><span id="progressFill"></span></div>
+        </div>
+        <div class="hero-mini-grid">
+          <div class="hero-stat">
+            <span class="hero-number">12</span>
+            <span class="hero-label">fármacos sugeridos</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-number">PDF</span>
+            <span class="hero-label">relatório automático</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Identificação acadêmica</h2>
+            <span class="mini-tag">dados gerais</span>
+          </div>
+          <div class="field-grid compact">
+            <label>
+              <span>Professor(a)</span>
+              <input type="text" id="professor" value="Prof. de Farmacologia" data-autosave="true" />
+            </label>
+            <label>
+              <span>Disciplina</span>
+              <input type="text" id="disciplina" value="Farmacologia aplicada à Odontologia" data-autosave="true" />
+            </label>
+            <label>
+              <span>Curso</span>
+              <input type="text" id="curso" value="Odontologia" data-autosave="true" />
+            </label>
+            <label>
+              <span>Instituição</span>
+              <input type="text" id="instituicao" value="UNINASSAU" data-autosave="true" />
+            </label>
+            <label>
+              <span>Aluno(a)</span>
+              <input type="text" id="aluno" placeholder="Nome completo" data-autosave="true" />
+            </label>
+            <label>
+              <span>Matrícula</span>
+              <input type="text" id="matricula" placeholder="Opcional" data-autosave="true" />
+            </label>
+            <label>
+              <span>Turma</span>
+              <input type="text" id="turma" placeholder="Ex.: 5º período" data-autosave="true" />
+            </label>
+            <label>
+              <span>Data</span>
+              <input type="date" id="dataRelatorio" data-autosave="true" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Orientação da atividade</h2>
+            <span class="mini-tag">roteiro rápido</span>
+          </div>
+          <ol class="steps-list">
+            <li>Escolha <strong>4 fármacos</strong> entre as opções sugeridas ou preencha manualmente.</li>
+            <li>Consulte a bula oficial indicada no card ou na lista lateral.</li>
+            <li>Complete todos os campos farmacológicos solicitados.</li>
+            <li>Finalize com observações e gere o PDF do relatório.</li>
+          </ol>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Bulas sugeridas</h2>
+            <span class="mini-tag">links oficiais / institucionais</span>
+          </div>
+          <p class="helper">As bulas abaixo servem como base de consulta para o preenchimento.</p>
+          <div id="linksBulas" class="link-list"></div>
+        </section>
+
+        <section class="panel actions-panel">
+          <div class="panel-head">
+            <h2>Ações</h2>
+            <span class="mini-tag">app</span>
+          </div>
+          <button id="btnAddMedicamento" class="btn btn-primary" type="button">+ Adicionar fármaco</button>
+          <button id="btnGerarPdf" class="btn btn-success" type="button">Gerar PDF do relatório</button>
+          <button id="btnLimpar" class="btn btn-secondary" type="button">Limpar atividade</button>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="panel callout-panel">
+          <div>
+            <h2>Relatório do aluno</h2>
+            <p>O PDF final será gerado com capa, identificação acadêmica, desenvolvimento dos 4 fármacos e área de observações finais e avaliação.</p>
+          </div>
+          <div class="callout-badges">
+            <span>Salvar automático local</span>
+            <span>Layout institucional</span>
+            <span>Campos amplos</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Fármacos selecionados</h2>
+            <span class="mini-tag">mínimo recomendado: 4</span>
+          </div>
+          <p class="helper">Preencha os tópicos pedidos para cada medicamento. O campo “Mecanismo de ação detalhado” foi mantido amplo para favorecer respostas mais aprofundadas.</p>
+          <div id="medicamentosContainer" class="cards"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Fechamento da atividade</h2>
+            <span class="mini-tag">opcional</span>
+          </div>
+          <div class="field-grid footer-grid">
+            <label>
+              <span>Observações finais do aluno</span>
+              <textarea id="observacoesFinais" rows="5" placeholder="Síntese final, comparações entre fármacos, comentários clínicos ou observações da atividade." data-autosave="true"></textarea>
+            </label>
+            <label>
+              <span>Nota / avaliação do professor</span>
+              <textarea id="avaliacaoProfessor" rows="5" placeholder="Campo opcional para uso docente: nota, feedback, observações e assinatura." data-autosave="true"></textarea>
+            </label>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <template id="medicamentoTemplate">
+    <article class="med-card">
+      <div class="med-card-head">
+        <div>
+          <h3>Fármaco <span class="card-index"></span></h3>
+          <p class="card-subtitle">Preenchimento individual do medicamento escolhido</p>
+        </div>
+        <button class="btn btn-danger btn-remove" type="button">Remover</button>
+      </div>
+
+      <div class="field-grid">
+        <label>
+          <span>Categoria</span>
+          <select class="categoria"></select>
+        </label>
+        <label>
+          <span>Medicamento sugerido</span>
+          <select class="medicamento-select"></select>
+        </label>
+        <label>
+          <span>Princípio ativo</span>
+          <input type="text" class="principioAtivo" placeholder="Ex.: ibuprofeno" />
+        </label>
+        <label>
+          <span>Nome comercial</span>
+          <input type="text" class="nomeComercial" placeholder="Ex.: Advil / referência escolhida" />
+        </label>
+        <label>
+          <span>Doses / apresentações</span>
+          <textarea class="doses" rows="2" placeholder="Ex.: 400 mg comprimido; suspensão oral 100 mg/mL"></textarea>
+        </label>
+        <label>
+          <span>Vias de administração</span>
+          <textarea class="vias" rows="2" placeholder="Ex.: oral, infiltrativa, intramuscular"></textarea>
+        </label>
+        <label>
+          <span>Posologia adulta</span>
+          <textarea class="posologiaAdulta" rows="3"></textarea>
+        </label>
+        <label>
+          <span>Posologia infantil</span>
+          <textarea class="posologiaInfantil" rows="3"></textarea>
+        </label>
+        <label>
+          <span>Absorção</span>
+          <textarea class="absorcao" rows="3"></textarea>
+        </label>
+        <label>
+          <span>Meia-vida</span>
+          <textarea class="meiaVida" rows="2"></textarea>
+        </label>
+        <label>
+          <span>Tempo de ação</span>
+          <textarea class="tempoAcao" rows="2"></textarea>
+        </label>
+        <label>
+          <span>Efeitos adversos</span>
+          <textarea class="efeitosAdversos" rows="3"></textarea>
+        </label>
+      </div>
+
+      <label class="full-width">
+        <span>Mecanismo de ação detalhado</span>
+        <textarea class="mecanismoAcao" rows="6" placeholder="Descreva o mecanismo de ação com mais profundidade farmacológica."></textarea>
+      </label>
+
+      <div class="link-holder"></div>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
